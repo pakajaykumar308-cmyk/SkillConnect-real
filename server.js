@@ -129,5 +129,7 @@ app.post('/api/payments/verify',auth,async(req,res)=>{
   res.json({verified:true,payment});
 });
 
-app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'index.html')));
+app.get('/{*splat}', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 app.listen(PORT,()=>console.log(`SkillConnect running on http://localhost:${PORT}`));
