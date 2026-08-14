@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillConnect — Find Someone Skilled Enough</title>
+<style>
+:root{--teal:#075e63;--mint:#c9f5e7;--ink:#172124;--muted:#667579;--bg:#f7fbfa;--white:#fff;--line:#dceae6;--shadow:0 12px 35px rgba(8,67,69,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}button,input,select{font:inherit}.container{width:min(1180px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;font-size:23px;color:var(--teal);display:flex;align-items:center;gap:9px}.logo span{background:var(--mint);padding:7px 9px;border-radius:10px}
+.navlinks{display:flex;gap:22px;color:#415154;font-weight:650;font-size:14px}.actions{display:flex;gap:9px}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:750;cursor:pointer}.outline{background:#fff;border:1px solid var(--line)}.primary{background:var(--teal);color:#fff}.mint{background:var(--mint);color:var(--teal)}
+.hero{padding:70px 0 42px;background:linear-gradient(135deg,#f8fffd 0%,#e9faf4 100%)}.heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.badge{display:inline-flex;background:var(--mint);color:var(--teal);padding:8px 12px;border-radius:30px;font-weight:800;font-size:13px}.hero h1{font-size:clamp(40px,6vw,70px);line-height:.98;margin:18px 0}.hero h1 span{color:var(--teal)}.hero p{font-size:18px;color:var(--muted);max-width:650px;line-height:1.6}
+.search{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:9px;display:flex;gap:8px;margin-top:25px}.search input{border:0;outline:0;flex:1;padding:13px;font-size:16px}.search button{padding:13px 20px}.heroCard{background:#fff;border-radius:26px;padding:25px;box-shadow:var(--shadow);border:1px solid var(--line)}.profileMini{display:flex;align-items:center;gap:13px;margin-bottom:20px}.avatar{width:52px;height:52px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:900;color:var(--teal)}.status{color:#0b8d55;font-size:12px;font-weight:800}.portfolio{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.portfolio div{height:110px;border-radius:14px;background:linear-gradient(135deg,#d7f7ec,#b6e6dc);display:grid;place-items:center;font-weight:800;color:var(--teal)}
+section{padding:58px 0}.sectionHead{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.sectionHead h2{margin:0;font-size:30px}.sectionHead p{color:var(--muted);margin:7px 0 0}
+.categoryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.cat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s;cursor:pointer}.cat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.icon{font-size:28px}.cat strong{display:block;margin:12px 0 5px}.cat small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.cover{height:165px;background:linear-gradient(135deg,#bdeee0,#e9d7ff);display:flex;align-items:end;padding:15px;font-weight:900;color:#174b4c}.cardBody{padding:18px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.price{font-weight:900;color:var(--teal);margin:10px 0}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tag{background:#eef7f4;padding:6px 9px;border-radius:8px;font-size:12px;color:#37605d}
+.project{background:var(--teal);color:#fff;border-radius:26px;padding:38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.project p{color:#d7f3ec}.project .btn{background:var(--mint);color:var(--teal)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{padding:22px;background:#fff;border:1px solid var(--line);border-radius:18px}.num{width:34px;height:34px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--teal);font-weight:900}
+footer{background:#102b2d;color:#dcebe8;padding:45px 0}.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.footerGrid h4{color:#fff}.footerGrid a{display:block;margin:9px 0;color:#a9c5c0;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modalBox{background:#fff;border-radius:22px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto}.close{float:right;border:0;background:#eef4f2;border-radius:50%;width:35px;height:35px;cursor:pointer}.form{display:grid;gap:12px;margin-top:18px}.form input,.form textarea,.form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;outline:0}.form textarea{min-height:110px}
+@media(max-width:850px){.navlinks{display:none}.heroGrid{grid-template-columns:1fr}.categoryGrid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}.footerGrid{grid-template-columns:1fr 1fr}.project{grid-template-columns:1fr}}
+@media(max-width:520px){.actions .outline{display:none}.hero{padding-top:45px}.search{flex-direction:column}.categoryGrid,.how,.footerGrid{grid-template-columns:1fr}.sectionHead{display:block}.hero h1{font-size:45px}}
+
+/* Customer Problems & Support page */
+.support-page{display:none;background:#f7fbfa;min-height:100vh}
+.support-page.active{display:block}
+.support-hero{background:linear-gradient(115deg,#075e63,#087a78);color:#fff;padding:54px 0}
+.support-hero-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.support-hero h1{font-size:42px;margin:0 0 10px}.support-hero p{color:#d7f3ec;margin:0;max-width:650px;line-height:1.6}
+.support-logo-icon{font-size:92px;font-weight:900;color:#a6f3df;opacity:.9}
+.support-layout{display:grid;grid-template-columns:190px 1fr;gap:25px;padding:30px 0}
+.side-card,.support-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px rgba(8,67,69,.05)}
+.side-card{padding:15px;height:max-content}.customer-box{text-align:center;padding:10px 5px 18px;border-bottom:1px solid var(--line)}
+.customer-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#c9f5e7,#8fd7cb);display:grid;place-items:center;margin:0 auto 10px;color:var(--teal);font-size:25px;font-weight:900}
+.side-menu{padding-top:10px}.side-menu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px;border-radius:10px;cursor:pointer;color:#425355;font-weight:650}.side-menu button.active,.side-menu button:hover{background:#e3f7f1;color:var(--teal)}
+.support-main{min-width:0}.support-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.support-action{padding:20px}.support-action .sicon{width:45px;height:45px;border-radius:12px;background:#e4f8f2;display:grid;place-items:center;font-size:22px;margin-bottom:12px}.support-action:nth-child(2) .sicon{background:#fff0d6}.support-action:nth-child(3) .sicon{background:#eee3ff}.support-action h3{margin:0 0 6px}.support-action p{font-size:13px;color:var(--muted);line-height:1.5;min-height:40px}
+.problem-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:20px 0 12px}.problem-head h2{margin:0}.problem-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.problem-tab{border:0;border-radius:20px;padding:9px 15px;background:#eef4f2;color:#4b5c5e;font-weight:750;cursor:pointer}.problem-tab.active{background:var(--teal);color:#fff}
+.problem-list{display:grid;gap:10px}.problem-item{display:grid;grid-template-columns:58px 1fr auto 18px;align-items:center;gap:15px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;cursor:pointer;transition:.2s}.problem-item:hover{box-shadow:var(--shadow);transform:translateY(-1px)}.problem-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#dff7f0}.problem-item:nth-child(2) .problem-icon{background:#fff0d8}.problem-item:nth-child(3) .problem-icon{background:#eee5ff}.problem-item:nth-child(4) .problem-icon{background:#ffe3e8}.problem-item:nth-child(5) .problem-icon{background:#dff0ff}.problem-item h3{margin:0 0 5px;font-size:16px}.problem-item p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.meta{font-size:11px;color:#607174;margin-top:7px}.status-pill{padding:7px 11px;border-radius:20px;font-size:11px;font-weight:850;background:#fff0d7;color:#a66700}.status-pill.progress{background:#dceeff;color:#1267a5}.status-pill.resolved{background:#e1f7e6;color:#25803d}.status-pill.closed{background:#edf0f1;color:#596466}
+.help-banner{margin-top:18px;background:linear-gradient(110deg,#f2fbf9,#fff);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.help-banner h3{margin:0 0 5px}.help-banner p{color:var(--muted);margin:0 0 12px}
+@media(max-width:850px){.support-layout{grid-template-columns:1fr}.support-actions{grid-template-columns:1fr}.support-hero-inner{display:block}.support-logo-icon{display:none}}
+@media(max-width:600px){.problem-item{grid-template-columns:48px 1fr}.problem-item .status-pill,.problem-item .arrow{display:none}.support-hero h1{font-size:32px}}
+
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="#"><span>SC</span> SkillConnect</a>
+<nav class="navlinks"><a href="#services">Services</a><a href="#creators">Creators</a><a href="#projects">Projects</a><a href="#how">How it works</a><a href="#" onclick="showPage('support');return false">My Problems</a></nav>
+<div class="actions"><button class="btn outline" onclick="openModal('login')">Login</button><button class="btn primary" onclick="openModal('join')">Join as Professional</button></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="container heroGrid">
+<div><span class="badge">LOCAL + CREATIVE + DIGITAL</span><h1>Find someone <span>skilled enough</span> to do it.</h1><p>From electricians and plumbers to artists, animators, designers and video editors — discover trusted professionals for whatever you need.</p>
+<div class="search"><input id="searchInput" placeholder="Search for a skill, service or creator…"><button class="btn primary" onclick="searchNow()">Search</button></div>
+</div>
+<div class="heroCard"><div class="profileMini"><div class="avatar">A</div><div><b>Arjun</b><div class="muted">🎨 Digital Artist & 2D Animator</div><span class="status">● Available now</span></div></div><div class="portfolio"><div>ARTWORK</div><div>ANIMATION</div><div>CHARACTERS</div><div>VIDEO</div></div><div class="row" style="margin-top:18px"><span>★★★★★ 4.9 · 5 yrs</span><b style="color:var(--teal)">₹2k–₹10k</b></div></div>
+</div></section>
+
+<section id="services"><div class="container"><div class="sectionHead"><div><h2>Explore services</h2><p>One marketplace for real-world and digital skills.</p></div></div>
+<div class="categoryGrid">
+<div class="cat" onclick="filter('Local Services')"><div class="icon">🔧</div><strong>Local Services</strong><small>Electrician, plumber, painter & more</small></div>
+<div class="cat" onclick="filter('Art & Illustration')"><div class="icon">🎨</div><strong>Art & Illustration</strong><small>Artists, sketchers, illustrators</small></div>
+<div class="cat" onclick="filter('Animation')"><div class="icon">🎬</div><strong>Animation</strong><small>2D, 3D, anime & motion graphics</small></div>
+<div class="cat" onclick="filter('Video & Film')"><div class="icon">🎥</div><strong>Video & Film</strong><small>Editors, VFX, colorists</small></div>
+<div class="cat" onclick="filter('Design')"><div class="icon">🖌️</div><strong>Design</strong><small>Graphic, logo, UI/UX & branding</small></div>
+<div class="cat" onclick="filter('Photography')"><div class="icon">📸</div><strong>Photography</strong><small>Wedding, product & event</small></div>
+<div class="cat" onclick="filter('Audio')"><div class="icon">🎵</div><strong>Audio</strong><small>Music, voice & sound</small></div>
+<div class="cat" onclick="filter('Writing')"><div class="icon">✍️</div><strong>Writing</strong><small>Stories, scripts & content</small></div>
+</div></div></section>
+
+<section id="creators"><div class="container"><div class="sectionHead"><div><h2>Featured creators</h2><p>Discover professionals through their work, not just their profiles.</p></div><button class="btn outline" onclick="openModal('browse')">View all creators</button></div>
+<div class="cards">
+<div class="card"><div class="cover">🎨 DIGITAL ART</div><div class="cardBody"><div class="row"><b>Arjun</b><span>★★★★★ 4.9</span></div><div class="muted">Digital Artist & 2D Animator</div><div class="tags"><span class="tag">2D Animation</span><span class="tag">Character Art</span></div><div class="price">₹2,000–₹10,000 / project</div><button class="btn primary" style="width:100%" onclick="hire('Arjun')">Hire Creator</button></div></div>
+<div class="card"><div class="cover" style="background:linear-gradient(135deg,#d5e6ff,#e9dcff)">🎬 ANIMATION</div><div class="cardBody"><div class="row"><b>Meera</b><span>★★★★★ 4.8</span></div><div class="muted">Motion Graphics Artist</div><div class="tags"><span class="tag">Motion Graphics</span><span class="tag">Reels</span></div><div class="price">₹3,500 / video</div><button class="btn primary" style="width:100%" onclick="hire('Meera')">Hire Creator</button></div></div>
+<div class="card"><div class="cover" style="background:linear-gradient(135deg,#ffe2c8,#d9f1e7)">🎥 VIDEO</div><div class="cardBody"><div class="row"><b>Rahul</b><span>★★★★★ 4.9</span></div><div class="muted">YouTube Video Editor</div><div class="tags"><span class="tag">YouTube</span><span class="tag">Shorts</span></div><div class="price">₹1,000 / video</div><button class="btn primary" style="width:100%" onclick="hire('Rahul')">Hire Creator</button></div></div>
+</div></div></section>
+
+<section id="projects"><div class="container"><div class="project"><div><h2>Have a creative project?</h2><p>Post what you need, set your budget and deadline, and let skilled creators send you offers.</p></div><button class="btn" onclick="openModal('project')">Post a Project</button></div></div></section>
+
+<section id="how"><div class="container"><div class="sectionHead"><div><h2>How SkillConnect works</h2><p>Simple from discovery to delivery.</p></div></div><div class="how">
+<div class="step"><div class="num">1</div><h3>Discover</h3><p class="muted">Search professionals by skill, price, rating, location and portfolio.</p></div>
+<div class="step"><div class="num">2</div><h3>Hire</h3><p class="muted">Choose a service, discuss the project and confirm the quote.</p></div>
+<div class="step"><div class="num">3</div><h3>Work</h3><p class="muted">Track milestones, messages, revisions and deliverables.</p></div>
+<div class="step"><div class="num">4</div><h3>Complete</h3><p class="muted">Approve the work, complete payment and leave a review.</p></div>
+</div></div></section>
+
+<section id="supportPage" class="support-page">
+  <div class="support-hero">
+    <div class="container support-hero-inner">
+      <div>
+        <span class="badge" style="background:#bdf3e4;color:#075e63">CUSTOMER SUPPORT</span>
+        <h1>My Problems & Support</h1>
+        <p>Having an issue? We're here to help you get the best experience on SkillConnect.</p>
+      </div>
+      <div class="support-logo-icon">S✦</div>
+    </div>
+  </div>
+  <div class="container support-layout">
+    <aside class="side-card">
+      <div class="customer-box">
+        <div class="customer-avatar">AK</div>
+        <b>Customer</b>
+        <div class="status" style="margin-top:6px">✓ Verified</div>
+      </div>
+      <div class="side-menu">
+        <button onclick="showPage('home')">⌂ Dashboard</button>
+        <button>▣ My Projects</button>
+        <button>✉ Messages</button>
+        <button>₹ Payments</button>
+        <button class="active">◉ My Problems</button>
+        <button>♡ Saved Professionals</button>
+        <button>★ Reviews</button>
+        <button>⚙ Settings</button>
+        <button onclick="showPage('home')">↪ Logout</button>
+      </div>
+    </aside>
+    <div class="support-main">
+      <div class="support-actions">
+        <div class="support-card support-action">
+          <div class="sicon">🧰</div><h3>Raise a Problem</h3>
+          <p>Report an issue or get help from our support team.</p>
+          <button class="btn primary" onclick="openModal('problem')">Raise New Problem</button>
+        </div>
+        <div class="support-card support-action">
+          <div class="sicon">🗂️</div><h3>Track Status</h3>
+          <p>Track the status of all your reported problems.</p>
+          <button class="btn primary" onclick="document.getElementById('problemList').scrollIntoView({behavior:'smooth'})">View My Problems</button>
+        </div>
+        <div class="support-card support-action">
+          <div class="sicon">❔</div><h3>Help Center</h3>
+          <p>Find answers to common questions.</p>
+          <button class="btn primary" onclick="openModal('help')">Visit Help Center</button>
+        </div>
+      </div>
+
+      <div class="problem-head">
+        <div><h2>My Problems</h2><div class="muted">Problems reported from your SkillConnect account</div></div>
+        <button class="btn primary" onclick="openModal('problem')">＋ Raise New Problem</button>
+      </div>
+      <div class="problem-tabs">
+        <button class="problem-tab active" onclick="filterProblems('all',this)">All (5)</button>
+        <button class="problem-tab" onclick="filterProblems('open',this)">Open (1)</button>
+        <button class="problem-tab" onclick="filterProblems('progress',this)">In Progress (1)</button>
+        <button class="problem-tab" onclick="filterProblems('resolved',this)">Resolved (2)</button>
+        <button class="problem-tab" onclick="filterProblems('closed',this)">Closed (1)</button>
+      </div>
+      <div id="problemList" class="problem-list">
+        <div class="problem-item" data-status="open" onclick="openProblem('Payment not reflected','I completed the payment for my project but it is not showing in my dashboard.')">
+          <div class="problem-icon">💳</div><div><h3>Payment not reflected</h3><p>I have completed the payment for project #SC-1024 but it is not showing in my dashboard.</p><div class="meta">Project ID: SC-1024 · Created today · Updated today</div></div><span class="status-pill">Open</span><span class="arrow">›</span>
+        </div>
+        <div class="problem-item" data-status="progress" onclick="openProblem('Professional not responding','The professional accepted my project but is not responding to my messages.')">
+          <div class="problem-icon">👤</div><div><h3>Professional not responding</h3><p>The professional accepted my project but is not responding to my messages.</p><div class="meta">Project ID: SC-0987 · Created 2 days ago · Updated yesterday</div></div><span class="status-pill progress">In Progress</span><span class="arrow">›</span>
+        </div>
+        <div class="problem-item" data-status="resolved" onclick="openProblem('Incorrect work delivered','The work delivered is not as per requirements. A revision was requested.')">
+          <div class="problem-icon">🖼️</div><div><h3>Incorrect work delivered</h3><p>The work delivered is not as per requirements. I have requested for revision.</p><div class="meta">Project ID: SC-0932 · Created 4 days ago · Updated 2 days ago</div></div><span class="status-pill resolved">Resolved</span><span class="arrow">›</span>
+        </div>
+        <div class="problem-item" data-status="resolved" onclick="openProblem('Refund not processed','My project was cancelled but the refund is not processed yet.')">
+          <div class="problem-icon">↩️</div><div><h3>Refund not processed</h3><p>My project was cancelled but refund is not processed yet.</p><div class="meta">Project ID: SC-0871 · Created 6 days ago · Updated 4 days ago</div></div><span class="status-pill resolved">Resolved</span><span class="arrow">›</span>
+        </div>
+        <div class="problem-item" data-status="closed" onclick="openProblem('Technical issue on website','Facing an error while uploading files to the project.')">
+          <div class="problem-icon">🐞</div><div><h3>Technical issue on website</h3><p>Facing error while uploading files to the project.</p><div class="meta">Project ID: N/A · Created 9 days ago · Updated 9 days ago</div></div><span class="status-pill closed">Closed</span><span class="arrow">›</span>
+        </div>
+      </div>
+      <div class="help-banner">
+        <div><h3>Can't find what you're looking for?</h3><p>Browse our Help Center for answers to common questions and guides.</p><button class="btn mint" onclick="openModal('help')">Visit Help Center</button></div>
+        <div style="font-size:52px">❔👩‍💻</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="container footerGrid"><div><div class="logo" style="color:#fff"><span>SC</span> SkillConnect</div><p style="color:#a9c5c0;line-height:1.6">Whatever you need done, find someone skilled enough to do it.</p></div><div><h4>Marketplace</h4><a href="#services">Local Services</a><a href="#creators">Creative & Digital</a><a href="#projects">Post a Project</a></div><div><h4>Professionals</h4><a href="#" onclick="openModal('join')">Join SkillConnect</a><a href="#">Creator Dashboard</a><a href="#">Portfolio</a></div><div><h4>Support</h4><a href="#">Help Center</a><a href="#">Terms</a><a href="#">Privacy</a></div></div></footer>
+
+<div class="modal" id="modal"><div class="modalBox"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle"></h2><div id="modalContent"></div></div></div>
+<script>
+const modal=document.getElementById('modal');
+function openModal(type){
+ let title='',content='';
+ if(type==='login'){title='Welcome back';content=`<form class="form" onsubmit="event.preventDefault();alert('Demo login submitted');closeModal()"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button class="btn primary">Login</button></form>`}
+ if(type==='join'){title='Join as a Professional';content=`<form class="form" onsubmit="event.preventDefault();alert('Professional registration demo submitted');closeModal()"><input placeholder="Full name" required><select><option>Creative Professional</option><option>Local Service Professional</option><option>Both</option></select><input placeholder="Primary skill" required><input placeholder="Starting price"><button class="btn primary">Create Professional Profile</button></form>`}
+ if(type==='project'){title='Post a Project';content=`<form class="form" onsubmit="event.preventDefault();alert('Project posted in demo mode');closeModal()"><input placeholder="Project title" required><select><option>2D Animation</option><option>Graphic Design</option><option>Video Editing</option><option>Art & Illustration</option><option>Other</option></select><textarea placeholder="Describe your project..." required></textarea><input placeholder="Budget e.g. ₹5,000"><input placeholder="Deadline e.g. 7 days"><button class="btn primary">Post Project</button></form>`}
+ if(type==='browse'){title='Creator marketplace';content='<p class="muted">Full creator discovery with filters for skill, rating, price, experience, availability and portfolio is ready to connect to the backend.</p><button class="btn primary" onclick="closeModal()">Continue browsing</button>'}
+ modalTitle.textContent=title;modalContent.innerHTML=content;modal.classList.add('open');
+}
+
+function showPage(page){
+  const homeSections=[...document.querySelectorAll('main > section:not(#supportPage)')];
+  const support=document.getElementById('supportPage');
+  if(page==='support'){
+    homeSections.forEach(s=>s.style.display='none');
+    support.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }else{
+    support.classList.remove('active');
+    homeSections.forEach(s=>s.style.display='');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+function filterProblems(status,button){
+  document.querySelectorAll('.problem-tab').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.problem-item').forEach(item=>{
+    item.style.display=(status==='all'||item.dataset.status===status)?'grid':'none';
+  });
+}
+function openProblem(title,desc){
+  modalTitle.textContent=title;
+  modalContent.innerHTML=`<p class="muted">${desc}</p><div class="form"><textarea placeholder="Add more details or a message to support..."></textarea><button class="btn primary" onclick="alert('Your support message was submitted in demo mode');closeModal()">Send to Support</button></div>`;
+  modal.classList.add('open');
+}
+
+function closeModal(){modal.classList.remove('open')}
+function hire(name){openModal('project');modalTitle.textContent='Hire '+name;document.querySelector('#modalContent textarea').value='I would like to hire '+name+' for my project.'}
+function searchNow(){const q=document.getElementById('searchInput').value.trim();if(!q){document.getElementById('services').scrollIntoView({behavior:'smooth'});return}alert('Demo search: '+q+'\\nConnect this search box to the SkillConnect backend/API for live results.')}
+function filter(category){alert('Selected category: '+category+'\\nConnect category filtering to your backend for live professionals.')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+</script>
+
+<script>
+// Production API integration layer
+const API='';
+function getToken(){return localStorage.getItem('skillconnect_token')||''}
+async function api(path,options={}){const headers=options.headers||{};if(!(options.body instanceof FormData))headers['Content-Type']='application/json';const t=getToken();if(t)headers.Authorization='Bearer '+t;const r=await fetch(API+path,{...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Request failed');return data}
+function setSession(data){localStorage.setItem('skillconnect_token',data.token);localStorage.setItem('skillconnect_user',JSON.stringify(data.user));}
+function currentUser(){try{return JSON.parse(localStorage.getItem('skillconnect_user')||'null')}catch{return null}}
+function showToast(message){let t=document.getElementById('scToast');if(!t){t=document.createElement('div');t.id='scToast';t.style='position:fixed;right:18px;bottom:18px;background:#075e63;color:white;padding:13px 17px;border-radius:12px;z-index:100;font-weight:700;box-shadow:0 10px 30px #0003';document.body.appendChild(t)}t.textContent=message;t.style.display='block';clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.style.display='none',3000)}
+async function loadProblems(){if(!getToken())return;try{const {problems}=await api('/api/problems');window.__problems=problems;const list=document.getElementById('problemList');if(!list)return;list.innerHTML='';for(const p of problems){const d=document.createElement('div');d.className='problem-item';d.dataset.status=p.status.toLowerCase().replace(' ','');d.innerHTML=`<div class="problem-icon">${p.type==='Payment issue'?'💳':p.type==='Refund issue'?'↩️':p.type==='Technical issue'?'🐞':'🧰'}</div><div><h3>${p.type}</h3><p>${escapeHtml(p.description)}</p><div class="meta">Project ID: ${p.projectId||'N/A'} · Created ${new Date(p.createdAt).toLocaleString()}</div></div><span class="status-pill ${p.status==='Resolved'?'resolved':p.status==='In Progress'?'progress':p.status==='Closed'?'closed':''}">${p.status}</span><span class="arrow">›</span>`;d.onclick=()=>openProblem(p.type,p.description);list.appendChild(d)}}catch(e){showToast(e.message)}}
+function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+async function createProblem(){const type=document.getElementById('scProblemType').value,projectId=document.getElementById('scProblemProject').value,description=document.getElementById('scProblemDescription').value;try{await api('/api/problems',{method:'POST',body:JSON.stringify({type,projectId,description})});closeModal();showToast('Problem submitted successfully');await loadProblems()}catch(e){showToast(e.message)}}
+async function createProject(){const title=document.getElementById('scProjectTitle').value,category=document.getElementById('scProjectCategory').value,description=document.getElementById('scProjectDescription').value,budget=document.getElementById('scProjectBudget').value,deadline=document.getElementById('scProjectDeadline').value;try{const {project}=await api('/api/projects',{method:'POST',body:JSON.stringify({title,category,description,budget,deadline})});closeModal();showToast('Project created: '+project.id);if(Number(budget)>=100) setTimeout(()=>startPayment(project.id,Number(budget)),250)}catch(e){showToast(e.message)}}
+function authModal(){modalTitle.textContent=getToken()?'Account':'Login / Create account';modalContent.innerHTML=`<div class="form"><input id="scName" placeholder="Full name"><input id="scEmail" type="email" placeholder="Email"><input id="scPassword" type="password" placeholder="Password (8+ characters)"><select id="scRole"><option value="customer">Customer</option><option value="professional">Professional</option></select><button class="btn primary" onclick="registerOrLogin('login')">Login</button><button class="btn mint" onclick="registerOrLogin('register')">Create account</button><button class="btn outline" onclick="logout()">Logout</button></div>`;modal.classList.add('open')}
+async function registerOrLogin(mode){try{const body={name:document.getElementById('scName').value,email:document.getElementById('scEmail').value,password:document.getElementById('scPassword').value,role:document.getElementById('scRole').value};const data=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify(body)});setSession(data);closeModal();showToast(mode==='login'?'Logged in successfully':'Account created successfully');updateAccountUI();loadProblems()}catch(e){showToast(e.message)}}
+function logout(){localStorage.removeItem('skillconnect_token');localStorage.removeItem('skillconnect_user');closeModal();showToast('Logged out')}
+function updateAccountUI(){const u=currentUser();const buttons=document.querySelector('.actions');if(buttons){buttons.innerHTML=u?`<button class="btn outline" onclick="authModal()">${escapeHtml(u.name)}</button><button class="btn primary" onclick="showPage('support');loadProblems()">My Problems</button>`:`<button class="btn outline" onclick="authModal()">Login</button><button class="btn primary" onclick="authModal()">Join as Professional</button>`}}
+// Replace demo modal flows with real API forms.
+const originalOpenModal=window.openModal;
+window.openModal=function(type){
+ if(type==='login'||type==='join'){authModal();return}
+ if(type==='problem'){if(!getToken()){authModal();showToast('Please create an account first');return}modalTitle.textContent='Raise a New Problem';modalContent.innerHTML=`<div class="form"><select id="scProblemType"><option>Payment issue</option><option>Professional not responding</option><option>Incorrect work</option><option>Refund issue</option><option>Technical issue</option><option>Other</option></select><input id="scProblemProject" placeholder="Project ID (optional)"><textarea id="scProblemDescription" placeholder="Describe your problem..." required></textarea><button class="btn primary" onclick="createProblem()">Submit Problem</button></div>`;modal.classList.add('open');return}
+ if(type==='project'){if(!getToken()){authModal();showToast('Please create an account first');return}modalTitle.textContent='Post a Project';modalContent.innerHTML=`<div class="form"><input id="scProjectTitle" placeholder="Project title" required><select id="scProjectCategory"><option>2D Animation</option><option>Graphic Design</option><option>Video Editing</option><option>Art & Illustration</option><option>Local Services</option><option>Other</option></select><textarea id="scProjectDescription" placeholder="Describe your project..." required></textarea><input id="scProjectBudget" type="number" min="0" placeholder="Budget in ₹"><input id="scProjectDeadline" placeholder="Deadline e.g. 7 days"><button class="btn primary" onclick="createProject()">Create Project</button></div>`;modal.classList.add('open');return}
+ if(type==='help'){modalTitle.textContent='SkillConnect Help Center';modalContent.innerHTML='<div class="form"><input placeholder="Search help articles..."><p class="muted">Payments, refunds, hiring, revisions, delivery and account support.</p><button class="btn primary" onclick="closeModal()">Close</button></div>';modal.classList.add('open');return}
+ return originalOpenModal(type);
+}
+window.hire=async function(name){if(!getToken()){authModal();showToast('Login to hire a professional');return}modalTitle.textContent='Hire '+name;modalContent.innerHTML=`<div class="form"><input id="scProjectTitle" value="Hire ${escapeHtml(name)}" required><input id="scProjectCategory" value="Creative Service"><textarea id="scProjectDescription" placeholder="Describe the work you need" required></textarea><input id="scProjectBudget" type="number" min="100" placeholder="Budget in ₹"><input id="scProjectDeadline" placeholder="Deadline"><button class="btn primary" onclick="createProject()">Send Hiring Request</button></div>`;modal.classList.add('open')}
+window.searchNow=async function(){const q=document.getElementById('searchInput').value.trim();try{const {professionals}=await api('/api/professionals?q='+encodeURIComponent(q));const cards=document.querySelector('.cards');if(cards){cards.innerHTML=professionals.map(p=>`<div class="card"><div class="cover">${escapeHtml(p.category||'PROFESSIONAL')}</div><div class="cardBody"><div class="row"><b>${escapeHtml(p.name)}</b><span>★★★★★ ${p.rating||'New'}</span></div><div class="muted">${escapeHtml(p.profession||'Professional')}</div><div class="tags">${(p.skills||[]).slice(0,3).map(s=>`<span class="tag">${escapeHtml(s)}</span>`).join('')}</div><div class="price">₹${Number(p.price||0).toLocaleString()} starting</div><button class="btn primary" style="width:100%" onclick="hire('${escapeHtml(p.name)}')">Hire</button></div></div>`).join('')||'<p class="muted">No professionals found.</p>';document.getElementById('creators').scrollIntoView({behavior:'smooth'})}}catch(e){showToast(e.message)}}
+window.showPage=function(page){const homeSections=[...document.querySelectorAll('main > section:not(#supportPage)')],support=document.getElementById('supportPage');if(page==='support'){homeSections.forEach(s=>s.style.display='none');support.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});loadProblems()}else{support.classList.remove('active');homeSections.forEach(s=>s.style.display='');window.scrollTo({top:0,behavior:'smooth'})}}
+
+async function startPayment(projectId,rupees){
+  if(!getToken()){authModal();return}
+  try{
+    const data=await api('/api/payments/order',{method:'POST',body:JSON.stringify({projectId,amount:Math.round(rupees*100)})});
+    if(!window.Razorpay){showToast('Payment checkout could not load');return}
+    const rzp=new Razorpay({key:data.keyId,order_id:data.order.id,amount:data.order.amount,currency:data.order.currency,name:'SkillConnect',description:'SkillConnect project payment',handler:async function(response){try{await api('/api/payments/verify',{method:'POST',body:JSON.stringify(response)});showToast('Payment verified successfully')}catch(e){showToast(e.message)}},prefill:{name:currentUser()?.name||'',email:currentUser()?.email||''},theme:{color:'#075e63'}});
+    rzp.on('payment.failed',r=>showToast(r.error?.description||'Payment failed'));
+    rzp.open();
+  }catch(e){showToast(e.message)}
+}
+
+window.addEventListener('DOMContentLoaded',()=>{updateAccountUI();if(getToken())loadProblems()});
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>
