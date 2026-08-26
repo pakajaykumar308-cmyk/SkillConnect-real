@@ -216,8 +216,184 @@ function openProblem(title,desc){
 
 function closeModal(){modal.classList.remove('open')}
 function hire(name){openModal('project');modalTitle.textContent='Hire '+name;document.querySelector('#modalContent textarea').value='I would like to hire '+name+' for my project.'}
-function searchNow(){const q=document.getElementById('searchInput').value.trim();if(!q){document.getElementById('services').scrollIntoView({behavior:'smooth'});return}alert('Demo search: '+q+'\\nConnect this search box to the SkillConnect backend/API for live results.')}
-function filter(category){alert('Selected category: '+category+'\\nConnect category filtering to your backend for live professionals.')}
+async function searchNow() {
+  const q = document.getElementById('searchInput').value.trim();
+
+  if (!q) {
+    document.getElementById('services')
+      .scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  const cards = document.querySelector('#creators .cards');
+  const heading = document.querySelector('#creators h2');
+
+  heading.textContent = 'Search Results';
+
+  cards.innerHTML = `
+    <div class="card" style="grid-column:1/-1;padding:30px">
+      <p>Searching professionals...</p>
+    </div>
+  `;
+
+  try {
+    const response = await fetch(
+      '/api/professionals?q=' + encodeURIComponent(q)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Search failed');
+    }
+
+    if (!data.professionals || data.professionals.length === 0) {
+      cards.innerHTML = `
+        <div class="card" style="grid-column:1/-1;padding:30px">
+          <h3>No professionals found</h3>
+          <p class="muted">
+            Try another skill or category.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    cards.innerHTML = data.professionals.map(p => `
+      <div class="card">
+        <div class="cover">
+          ${p.profession || p.category || 'Professional'}
+        </div>
+
+        <div class="cardBody">
+          <div class="row">
+            <strong>${p.name || 'Professional'}</strong>
+            <span>★ ${p.rating || 'New'}</span>
+          </div>
+
+          <div class="muted" style="margin-top:6px">
+            ${p.location || 'Available online'}
+          </div>
+
+          <div class="tags">
+            ${(p.skills || [])
+              .slice(0, 5)
+              .map(skill => `<span class="tag">${skill}</span>`)
+              .join('')}
+          </div>
+
+          <div class="price">
+            ${p.price || p.rate || p.startingPrice || 'Contact for price'}
+          </div>
+
+          <button
+            class="btn primary"
+            onclick="hire('${p.name || 'Professional'}')">
+            View / Hire
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('creators')
+      ?.scrollIntoView({ behavior: 'smooth' });
+
+  } catch (error) {
+    cards.innerHTML = `
+      <div class="card" style="grid-column:1/-1;padding:30px">
+        <h3>Search failed</h3>
+        <p class="muted">${error.message}</p>
+      </div>
+    `;
+  }
+}
+async function filter(category) {
+  const cards = document.querySelector('#creators .cards');
+  const heading = document.querySelector('#creators h2');
+
+  if (heading) {
+    heading.textContent = category + ' Professionals';
+  }
+
+  if (cards) {
+    cards.innerHTML = `
+      <div class="card" style="grid-column:1/-1;padding:30px">
+        <p>Loading professionals...</p>
+      </div>
+    `;
+  }
+
+  try {
+    const response = await fetch(
+      '/api/professionals?category=' + encodeURIComponent(category)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Failed to load professionals');
+    }
+
+    if (!data.professionals || data.professionals.length === 0) {
+      cards.innerHTML = `
+        <div class="card" style="grid-column:1/-1;padding:30px">
+          <h3>No professionals found</h3>
+          <p class="muted">
+            There are currently no professionals in ${category}.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    cards.innerHTML = data.professionals.map(p => `
+      <div class="card">
+        <div class="cover">
+          ${p.profession || p.category || 'Professional'}
+        </div>
+
+        <div class="cardBody">
+          <div class="row">
+            <strong>${p.name || 'Professional'}</strong>
+            <span>★ ${p.rating || 'New'}</span>
+          </div>
+
+          <div class="muted" style="margin-top:6px">
+            ${p.location || 'Available online'}
+          </div>
+
+          <div class="tags">
+            ${(p.skills || [])
+              .slice(0, 5)
+              .map(skill => `<span class="tag">${skill}</span>`)
+              .join('')}
+          </div>
+
+          <div class="price">
+            ${p.price || p.rate || p.startingPrice || 'Contact for price'}
+          </div>
+
+          <button
+            class="btn primary"
+            onclick="hire('${p.name || 'Professional'}')">
+            View / Hire
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('creators')
+      ?.scrollIntoView({ behavior: 'smooth' });
+
+  } catch (error) {
+    cards.innerHTML = `
+      <div class="card" style="grid-column:1/-1;padding:30px">
+        <h3>Could not load professionals</h3>
+        <p class="muted">${error.message}</p>
+      </div>
+    `;
+  }
+}
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 </script>
 
